@@ -1,0 +1,32 @@
+package main
+
+import (
+	"log"
+	"net/http"
+
+	"github.com/Shiyas9961/product-service-go/internal/config"
+	"github.com/Shiyas9961/product-service-go/internal/db"
+	"github.com/Shiyas9961/product-service-go/internal/routes"
+	_ "github.com/Shiyas9961/product-service-go/docs" // Import generated docs
+
+	httpSwagger "github.com/swaggo/http-swagger"
+)
+
+// @title Product Service API
+// @version 1.0
+// @description Product CRUD service protected by Node Auth Service
+// @securityDefinitions.apikey BearerAuth
+// @in header
+// @name Authorization
+// @BasePath /
+func main() {
+	config.LoadEnv()
+	db.ConnectMongo()
+
+	r := routes.SetupRoutes()
+
+	r.PathPrefix("/swagger/").Handler(httpSwagger.WrapHandler)
+
+	log.Println("Starting server at port", config.AppConfig.Port)
+	log.Fatal(http.ListenAndServe(":"+config.AppConfig.Port, r))
+}

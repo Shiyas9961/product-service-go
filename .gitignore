@@ -1,0 +1,22 @@
+# Go
+/bin/
+/pkg/
+*.exe
+*.test
+*.out
+
+# Env
+.env
+
+# Swagger
+/docs/
+
+# Editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Logs
+*.log

@@ -1,0 +1,11 @@
+.env
+.git
+.gitignore
+Dockerfile
+README.md
+
+docs/
+tests/
+
+node_modules/
+vendor/
