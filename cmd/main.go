@@ -6,6 +6,7 @@ import (
 
 	"github.com/Shiyas9961/product-service-go/internal/config"
 	"github.com/Shiyas9961/product-service-go/internal/db"
+	"github.com/Shiyas9961/product-service-go/internal/logger"
 	"github.com/Shiyas9961/product-service-go/internal/routes"
 	_ "github.com/Shiyas9961/product-service-go/docs" // Import generated docs
 
@@ -21,12 +22,17 @@ import (
 // @BasePath /
 func main() {
 	config.LoadEnv()
+
+	logger.InitDefault()
+
 	db.ConnectMongo()
 
 	r := routes.SetupRoutes()
 
 	r.PathPrefix("/swagger/").Handler(httpSwagger.WrapHandler)
 
-	log.Println("Starting server at port", config.AppConfig.Port)
+	logger.Log.Info("Application starting",
+		"port", config.AppConfig.Port,
+	)
 	log.Fatal(http.ListenAndServe(":"+config.AppConfig.Port, r))
 }

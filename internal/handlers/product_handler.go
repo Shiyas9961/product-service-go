@@ -7,6 +7,7 @@ import (
 
 	"github.com/Shiyas9961/product-service-go/internal/db"
 	"github.com/Shiyas9961/product-service-go/internal/models"
+	"github.com/Shiyas9961/product-service-go/internal/logger"
 
 	"go.mongodb.org/mongo-driver/bson"
 )
@@ -28,6 +29,7 @@ func CreateProduct(w http.ResponseWriter, r *http.Request) {
 	
 	_, err := db.ProductCollection.InsertOne(context.TODO(), product)
 	if err != nil {
+		logger.Log.Error("Failed to create product", "error", err)
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
@@ -47,6 +49,7 @@ func CreateProduct(w http.ResponseWriter, r *http.Request) {
 func GetProducts(w http.ResponseWriter, r *http.Request) {
 	cursor, err := db.ProductCollection.Find(context.TODO(), bson.M{})
 	if err != nil {
+		logger.Log.Error("Failed to get products", "error", err)
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}

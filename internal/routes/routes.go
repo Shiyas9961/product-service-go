@@ -19,6 +19,7 @@ func SetupRoutes() *mux.Router {
 	})
 
 	api := r.PathPrefix("/api/products").Subrouter()
+	api.Use(middleware.RequestLogger)
 	api.Use(middleware.AuthMiddleware)
 
 	api.HandleFunc("", handlers.CreateProduct).Methods("POST")

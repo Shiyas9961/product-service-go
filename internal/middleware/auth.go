@@ -15,7 +15,14 @@ func AuthMiddleware(next http.Handler) http.Handler {
 			return
 		}
 
-		token := strings.Replace(authHeader, "Bearer", "", 1)
+		parts := strings.SplitN(authHeader, " ", 2)
+		if len(parts) != 2 || parts[0] != "Bearer" {
+			http.Error(w, "Invalid Authorization header format", http.StatusUnauthorized)
+			return
+		}
+
+		token := parts[1]
+
 		if !services.ValidateToken(token) {
 			http.Error(w, "Invalid token", http.StatusUnauthorized)
 			return
