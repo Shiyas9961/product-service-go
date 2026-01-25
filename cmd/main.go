@@ -8,7 +8,7 @@ import (
 	"github.com/Shiyas9961/product-service-go/internal/db"
 	"github.com/Shiyas9961/product-service-go/internal/logger"
 	"github.com/Shiyas9961/product-service-go/internal/routes"
-	_ "github.com/Shiyas9961/product-service-go/docs" // Import generated docs
+	"github.com/Shiyas9961/product-service-go/docs" // Import generated docs
 
 	httpSwagger "github.com/swaggo/http-swagger"
 )
@@ -19,11 +19,12 @@ import (
 // @securityDefinitions.apikey BearerAuth
 // @in header
 // @name Authorization
-// @BasePath /
 func main() {
 	config.LoadEnv()
 
 	logger.InitDefault()
+
+	docs.SwaggerInfo.BasePath = config.AppConfig.BasePath
 
 	db.ConnectMongo()
 

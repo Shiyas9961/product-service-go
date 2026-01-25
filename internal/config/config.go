@@ -13,6 +13,7 @@ type Config struct {
 	MongoDBName string
 	MongoCollectionName string
 	AuthServiceURL string
+	BasePath string
 }
 
 var AppConfig Config
@@ -26,6 +27,7 @@ func LoadEnv() {
 		MongoDBName: os.Getenv("MONGO_DB_NAME"),
 		MongoCollectionName: os.Getenv("MONGO_COLLECTION_NAME"),
 		AuthServiceURL: os.Getenv("AUTH_SERVICE_URL"),
+		BasePath: os.Getenv("BASE_PATH"),
 	}
 
 	if AppConfig.MongoURI == "" || AppConfig.AuthServiceURL == "" {
